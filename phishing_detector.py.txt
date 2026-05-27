@@ -1,0 +1,43 @@
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.model_selection import train_test_split
+from sklearn.naive_bayes import MultinomialNB
+
+# Sample email dataset
+emails = [
+    "Win money now",
+    "Claim your free prize",
+    "Meeting at 10am",
+    "Project discussion tomorrow",
+    "Click here to get reward",
+    "Your account has been hacked",
+    "Lunch with team today",
+    "Important office update"
+]
+
+# Labels: phishing = 1, safe = 0
+labels = [1,1,0,0,1,1,0,0]
+
+# Convert text into numbers
+vectorizer = CountVectorizer()
+X = vectorizer.fit_transform(emails)
+
+# Split data
+X_train, X_test, y_train, y_test = train_test_split(
+    X, labels, test_size=0.2, random_state=42
+)
+
+# Train model
+model = MultinomialNB()
+model.fit(X_train, y_train)
+
+# Test email
+test_email = ["Click here to claim free money"]
+
+# Predict
+test_vector = vectorizer.transform(test_email)
+prediction = model.predict(test_vector)
+
+if prediction[0] == 1:
+    print("Phishing Email Detected")
+else:
+    print("Safe Email")
